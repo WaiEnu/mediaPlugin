@@ -1,0 +1,90 @@
+<div class="app-container">
+
+  <header class="file-header">
+    <h2>ファイル情報</h2>
+  </header>
+
+  <section class="action-area">
+    <h4>オーディオ再生</h4>
+
+    <table>
+      <tr>
+        <td>現在</td><td>{{ currentAudioTime() }}</td>
+      </tr>
+      <tr>
+        <td>トータル</td><td>{{ totalAudioTime() }}</td>
+      </tr>
+    </table>
+
+    <div>
+      <button class="dialog-btn" (click)="playAudio()">
+        再生
+      </button>
+      <button class="dialog-btn" (click)="stopAudio()">
+        停止
+      </button>
+    </div>
+
+    <div>
+      <button class="dialog-btn" (click)="pause()">
+        PAUSE
+      </button>
+      <button class="dialog-btn" (click)="skip()">
+        SKIP
+      </button>
+    </div>
+
+    <div>
+      <button class="dialog-btn" (click)="VolumeUp()">
+        +
+      </button>
+      <button class="dialog-btn" (click)="VolumeDown()">
+        -
+      </button>
+    </div>
+  </section>
+
+  <section class="action-area">
+    <h4>録音</h4>
+
+    <table>
+      <tr>
+        <td>振幅</td><td>{{ amplitude() }}</td>
+      </tr>
+    </table>
+
+    <div>
+      <button class="dialog-btn" (click)="startRecording()">
+        START
+      </button>
+      <button class="dialog-btn" (click)="stopRecording()">
+        STOP
+      </button>
+    </div>
+    <div>
+      <button class="dialog-btn" (click)="playRecording()">
+        クリックして再生
+      </button>
+    </div>
+  </section>
+
+  <section class="action-area">
+    <h4>キャプチャ</h4>
+
+    <div>
+      <button class="dialog-btn" (click)="captureRecording()">
+        録音
+      </button>
+      <button class="dialog-btn" (click)="captureImage()">
+        画像
+      </button>
+      <button class="dialog-btn" (click)="captureVideo()">
+        録画
+      </button>
+    </div>
+    <div>
+      <p>キャプチャされたファイル: {{ fileUri() }}</p>
+    </div>
+  </section>
+
+</div>
